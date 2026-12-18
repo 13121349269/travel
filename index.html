@@ -306,12 +306,10 @@ const clusterGroup = L.markerClusterGroup({
   },
 });
 const allMarkers = [];
-spots.forEach((spot, idx) => {
-  spot.id = idx + 1;
-  const marker = L.marker([spot.lat, spot.lng], { icon: createIcon(getMarkerColor(spot)), title: spot.name });
+const POPUP_OPTS = { maxWidth: 380, minWidth: 260 };
+function popupHtmlOf(spot) {
   const tagsHtml = spot.tags.map(t => '<span class="iw-tag">' + t + '</span>').join('');
-  marker.bindPopup(
-    '<div style="min-width:260px;max-width:340px;padding:10px;">' +
+  return '<div style="min-width:260px;max-width:340px;padding:10px;">' +
     '<div class="iw-title">' + spot.name + '</div>' +
     '<div style="margin-bottom:4px;">' + tagsHtml + '</div>' +
     '<div>门票：<span class="iw-price">' + spot.price + '</span></div>' +
@@ -319,14 +317,29 @@ spots.forEach((spot, idx) => {
     '<div class="iw-addr">地址：' + spot.addr + '</div>' +
     '<div class="iw-review">' + spot.review + '</div>' +
     '<div class="iw-nav"><a class="amap-link" href="https://uri.amap.com/marker?position=' + spot.lng + ',' + spot.lat + '&name=' + encodeURIComponent(spot.name) + '" target="_blank">高德导航</a></div>' +
-    '</div>', { maxWidth: 380, minWidth: 260 });
+    '</div>';
+}
+// popup 惰性绑定：点击时才创建弹层 DOM（1753 个 marker 预绑 popup 是启动长任务主源之一）
+function openMarkerPopup(m) { if (!m.getPopup()) m.bindPopup(m.popupHtml, POPUP_OPTS); m.openPopup(); }
+// marker 分片创建：每帧 300 个，避免一次性 1753 个 L.marker 阻塞主线程；筛选前 finishMarkerBuild 兜底保正确
+let buildIdx = 0;
+function buildOne(spot, idx) {
+  spot.id = idx + 1;
+  const marker = L.marker([spot.lat, spot.lng], { icon: createIcon(getMarkerColor(spot)), title: spot.name });
+  marker.popupHtml = popupHtmlOf(spot);
+  marker.on('click', function() { openMarkerPopup(marker); });
   marker.spotData = spot;
   allMarkers.push(marker);
-});
-setTimeout(function() {
-  allMarkers.forEach(m => clusterGroup.addLayer(m));
+}
+function finishMarkerBuild() { while (buildIdx < spots.length) buildOne(spots[buildIdx], buildIdx++); }
+function buildMarkerChunk() {
+  const end = Math.min(buildIdx + 300, spots.length);
+  while (buildIdx < end) buildOne(spots[buildIdx], buildIdx++);
+  if (buildIdx < spots.length) { setTimeout(buildMarkerChunk, 0); return; }
+  for (let i = 0; i < allMarkers.length; i += 500) allMarkers.slice(i, i + 500).forEach(m => clusterGroup.addLayer(m));
   map.addLayer(clusterGroup);
-}, 0);
+}
+setTimeout(buildMarkerChunk, 0);
 
 // ============ 左侧：省-市-区县级联 ============
 const SHANXI_CITIES = ['太原市','大同市','朔州市','忻州市','吕梁市','晋中市','阳泉市','长治市','晋城市','临汾市','运城市'];
@@ -585,6 +598,7 @@ function filterType(type, el) {
 }
 
 function showMarkers() {
+  finishMarkerBuild();
   clusterGroup.clearLayers();
   allMarkers.filter(m => {
     if (currentProv && spotProv(m.spotData) !== currentProv) return false;
@@ -679,7 +693,7 @@ function appendSpotItem(area, spot, showProv) {
     if (window.innerWidth <= 860) closeSidebar(); // 手机上点景区自动收起抽屉看地图
     setTimeout(() => {
       const m = allMarkers.find(m => m.spotData.id === spot.id);
-      if (m) clusterGroup.zoomToShowLayer(m, () => m.openPopup());
+      if (m) clusterGroup.zoomToShowLayer(m, () => openMarkerPopup(m));
     }, 500);
     document.querySelectorAll('.spot-item').forEach(el => el.classList.remove('active'));
     div.classList.add('active');
@@ -772,12 +786,13 @@ renderChips();
   if (!sid) return;
   const s = spots.find(x => String(x.id) === String(sid));
   if (!s) return;
+  finishMarkerBuild(); // 深链在分片构建完成前可能触发，同步建完保 find 命中
   setTimeout(function() {
     map.flyTo([s.lat, s.lng], 14, { duration: 0.8 });
     if (window.innerWidth <= 860) closeSidebar();
     setTimeout(function() {
       const m = allMarkers.find(m => m.spotData.id === s.id);
-      if (m) clusterGroup.zoomToShowLayer(m, function() { m.openPopup(); });
+      if (m) clusterGroup.zoomToShowLayer(m, function() { openMarkerPopup(m); });
     }, 500);
   }, 600);
 })();
