@@ -76,6 +76,25 @@ footer a{color:#58a6ff;text-decoration:none}
 {"@type":"Question","name":"春季赏花什么时间去最合适？","acceptedAnswer":{"@type":"Answer","text":"花期由南向北推进：2月中下旬漳平永福、广州从化的早樱先开；3月江南樱花、婺源油菜花、罗平花海进入盛期，林芝桃花3月底到4月初；4月北京玉渊潭、平谷桃花、伊犁杏花沟接力；门源油菜花最晚，7月才开。出发前一周关注当地花情预报，盛花期只有10天左右。"}},
 {"@type":"Question","name":"赏花怎么避开人流高峰？","acceptedAnswer":{"@type":"Answer","text":"一是工作日出行，周末热门樱园人流是平日五倍以上；二是赶早，鼋头渚、玉渊潭等开园即入是最好的拍摄窗口；三是选次核心赏点，如顾村公园人流多可换上海辰山，鼋头渚樱花谷人多可去太湖边长春桥沿岸；四是错峰选小众目的地，金川梨花、恭城桃花、青秀山樱花都远比头部赏花地清静。"}}]}
 </script>
+<style id="ui-polish">
+#upBar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#f0c674,#58a6ff);z-index:9999;pointer-events:none}
+#upTop{position:fixed;right:14px;bottom:88px;width:42px;height:42px;border-radius:50%;background:#21262d;border:1px solid #30363d;color:#c9d1d9;font-size:17px;display:none;z-index:1200;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#upTop.show{display:block}
+#upTop:hover,#upTop:focus-visible{color:#f0c674;border-color:rgba(240,198,116,.5)}
+nav.topnav,.crumb,body>nav{position:sticky;top:0;z-index:900}
+header.scrolled,nav.topnav.scrolled,.crumb.scrolled,body>nav.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.45)}
+header,nav.topnav,.crumb,body>nav{transition:box-shadow .25s ease}
+html.uian .card,html.uian .city-sec,html.uian .city-section,html.uian .summary-card{opacity:0;transform:translateY(14px)}
+html.uian .card.up-in,html.uian .city-sec.up-in,html.uian .city-section.up-in,html.uian .summary-card.up-in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+details summary{cursor:pointer;transition:color .15s ease}
+details summary:hover{color:#f0c674}
+details[open] .rev-body{animation:upRev .25s ease}
+@keyframes upRev{from{opacity:0;transform:translateY(-4px)}}
+@media(hover:hover){.card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-2px);border-color:rgba(240,198,116,.35);box-shadow:0 6px 18px rgba(0,0,0,.35)}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}
+.card,.city-sec,.city-section{scroll-margin-top:60px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}#upBar{display:none}}
+</style>
 </head>
 <body>
 <nav class="topnav" aria-label="站内导航"><a href="index.html">全国地图</a><a href="guzhen.html">古镇专题</a><a href="haidao.html">海岛专题</a><a href="museum.html">博物馆专题</a><a href="winter.html">冬季专题</a><a href="meishi.html">美食专题</a><a href="huoche.html">火车专题</a><a href="xueshan.html">名山专题</a><a href="hongse.html">红色专题</a><a href="luying.html">露营专题</a><a href="yingshi.html">影视专题</a><a href="zijia.html">自驾专题</a><a href="gucha.html">古刹专题</a><a href="wenquan.html">温泉专题</a><a href="qiaoliang.html">桥梁专题</a><a href="gongye.html">工业专题</a><a href="guanniao.html">观鸟专题</a><a href="huaxue.html">滑雪专题</a><a href="search.html">全站搜索</a></nav>
@@ -185,5 +204,32 @@ footer a{color:#58a6ff;text-decoration:none}
 </dl>
 
 <footer><a href="winter.html">冬季专题</a> · <a href="guzhen.html">古镇专题</a> · <a href="haidao.html">海岛专题</a> · <a href="museum.html">博物馆之旅</a> · <a href="meishi.html">美食之都</a> · <a href="huoche.html">火车旅行</a> · <a href="xueshan.html">名山徒步</a> · <a href="hongse.html">红色之旅</a> · <a href="luying.html">露营野营</a> · <a href="yingshi.html">影视之旅</a> · <a href="zijia.html">自驾公路</a> · <a href="gucha.html">古刹之旅</a> · <a href="wenquan.html">温泉特辑</a> · <a href="qiaoliang.html">桥梁奇观</a> · <a href="gongye.html">工业遗址</a> · <a href="guanniao.html">湿地观鸟</a> · <a href="huaxue.html">滑雪特辑</a> · <a href="taste.html">美食住宿</a> · <a href="free.html">免费榜单</a> · <a href="index.html">全国地图</a> · travel.lovesummer.me</footer>
+<script id="ui-polish-js">
+(function(){
+  var bar=document.createElement('div');bar.id='upBar';document.body.appendChild(bar);
+  var top=document.createElement('button');top.id='upTop';top.type='button';top.setAttribute('aria-label','返回顶部');top.textContent='↑';
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  document.body.appendChild(top);
+  var stickies=[].slice.call(document.querySelectorAll('header,nav.topnav,.crumb,body>nav'));
+  var ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var h=document.documentElement;
+      var max=h.scrollHeight-h.clientHeight;
+      bar.style.transform='scaleX('+(max>0?Math.min(h.scrollTop/max,1):0)+')';
+      top.classList.toggle('show',h.scrollTop>600);
+      stickies.forEach(function(el){el.classList.toggle('scrolled',h.scrollTop>8)});
+      ticking=false;
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+    document.documentElement.classList.add('uian');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('up-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.card,.city-sec,.city-section,.summary-card').forEach(function(el){io.observe(el)});
+  }
+})();
+</script>
 </body>
 </html>
