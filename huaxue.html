@@ -76,6 +76,25 @@ footer a{color:#58a6ff;text-decoration:none}
 {"@type":"Question","name":"新手第一次滑雪怎么选雪场？","acceptedAnswer":{"@type":"Answer","text":"三条标准：初级道占比高且有魔毯、有正规教学体系、配套住宿餐饮成熟。按出行半径推荐：北京选南山（新手区宽缓、教练多）；杭州周边选安吉云上草原；成都选西岭雪山映雪广场（初级区独立不怕冲撞）；想体验不怕冷选广州融创室内（恒温、零基础、当天往返）；想一次滑到位选崇礼太舞（初级道宽、雪具租赁全、小镇步行即达）。装备全可租，自带三样足矣：速干内搭、高倍防晒霜（雪面反光强）、护臀护膝。请教练两小时起步，比自己瞎摔快三倍，双板入门快、单板三天内摔得多但回头率高，看性格选。"}},
 {"@type":"Question","name":"南方人想滑雪怎么规划行程？","acceptedAnswer":{"@type":"Answer","text":"按投入分三档：体验档——近郊雪场一日往返，安吉、蓟州、西岭雪山、玉舍都在两小时车程内，租全套装备试水成本低；进阶档——京张高铁一小时直达崇礼，太子城站下车换接驳即到太舞富龙，连住两日滑遍中级道，性价最高的 serious 入门线路；发烧档——飞阿勒泰或可可托海追天然粉雪，雪期长达半年、落差超千米，配合将军山夜滑是国内的阿尔卑斯体验。交通提示：冬航季哈尔滨、乌鲁木齐、长白山方向常有促销票；穿衣三层法——速干底层加抓绒中层加雪服外层，不看天冷看排汗；高原雪场（玉龙雪山4506米）量力而行，缓上慢滑防高反。"}}]}
 </script>
+<style id="ui-polish">
+#upBar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#f0c674,#58a6ff);z-index:9999;pointer-events:none}
+#upTop{position:fixed;right:14px;bottom:88px;width:42px;height:42px;border-radius:50%;background:#21262d;border:1px solid #30363d;color:#c9d1d9;font-size:17px;display:none;z-index:1200;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#upTop.show{display:block}
+#upTop:hover,#upTop:focus-visible{color:#f0c674;border-color:rgba(240,198,116,.5)}
+nav.topnav,.crumb,body>nav{position:sticky;top:0;z-index:900}
+header.scrolled,nav.topnav.scrolled,.crumb.scrolled,body>nav.scrolled{box-shadow:0 4px 16px rgba(0,0,0,.45)}
+header,nav.topnav,.crumb,body>nav{transition:box-shadow .25s ease}
+html.uian .card,html.uian .city-sec,html.uian .city-section,html.uian .summary-card{opacity:0;transform:translateY(14px)}
+html.uian .card.up-in,html.uian .city-sec.up-in,html.uian .city-section.up-in,html.uian .summary-card.up-in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+details summary{cursor:pointer;transition:color .15s ease}
+details summary:hover{color:#f0c674}
+details[open] .rev-body{animation:upRev .25s ease}
+@keyframes upRev{from{opacity:0;transform:translateY(-4px)}}
+@media(hover:hover){.card{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-2px);border-color:rgba(240,198,116,.35);box-shadow:0 6px 18px rgba(0,0,0,.35)}}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}
+.card,.city-sec,.city-section{scroll-margin-top:60px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}#upBar{display:none}}
+</style>
 </head>
 <body>
 <nav class="topnav" aria-label="站内导航"><a href="index.html">全国地图</a><a href="winter.html">冬季专题</a><a href="guzhen.html">古镇专题</a><a href="haidao.html">海岛专题</a><a href="museum.html">博物馆专题</a><a href="chun.html">赏花专题</a><a href="meishi.html">美食专题</a><a href="huoche.html">火车专题</a><a href="xueshan.html">名山专题</a><a href="hongse.html">红色专题</a><a href="luying.html">露营专题</a><a href="yingshi.html">影视专题</a><a href="zijia.html">自驾专题</a><a href="gucha.html">古刹专题</a><a href="wenquan.html">温泉专题</a><a href="qiaoliang.html">桥梁专题</a><a href="gongye.html">工业专题</a><a href="guanniao.html">观鸟专题</a><a href="search.html">全站搜索</a></nav>
@@ -179,5 +198,32 @@ footer a{color:#58a6ff;text-decoration:none}
 </dl>
 </main>
 <footer><a href="winter.html">冬季专题</a> · <a href="guzhen.html">古镇专题</a> · <a href="haidao.html">海岛专题</a> · <a href="museum.html">博物馆之旅</a> · <a href="chun.html">赏花专题</a> · <a href="meishi.html">美食之都</a> · <a href="huoche.html">火车旅行</a> · <a href="xueshan.html">名山徒步</a> · <a href="hongse.html">红色之旅</a> · <a href="luying.html">露营野营</a> · <a href="yingshi.html">影视之旅</a> · <a href="zijia.html">自驾公路</a> · <a href="gucha.html">古刹之旅</a> · <a href="wenquan.html">温泉特辑</a> · <a href="qiaoliang.html">桥梁奇观</a> · <a href="gongye.html">工业遗址</a> · <a href="guanniao.html">湿地观鸟</a> · <a href="taste.html">美食住宿</a> · <a href="free.html">免费榜单</a> · <a href="index.html">全国地图</a> · travel.lovesummer.me</footer>
+<script id="ui-polish-js">
+(function(){
+  var bar=document.createElement('div');bar.id='upBar';document.body.appendChild(bar);
+  var top=document.createElement('button');top.id='upTop';top.type='button';top.setAttribute('aria-label','返回顶部');top.textContent='↑';
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  document.body.appendChild(top);
+  var stickies=[].slice.call(document.querySelectorAll('header,nav.topnav,.crumb,body>nav'));
+  var ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){
+      var h=document.documentElement;
+      var max=h.scrollHeight-h.clientHeight;
+      bar.style.transform='scaleX('+(max>0?Math.min(h.scrollTop/max,1):0)+')';
+      top.classList.toggle('show',h.scrollTop>600);
+      stickies.forEach(function(el){el.classList.toggle('scrolled',h.scrollTop>8)});
+      ticking=false;
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+    document.documentElement.classList.add('uian');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('up-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.card,.city-sec,.city-section,.summary-card').forEach(function(el){io.observe(el)});
+  }
+})();
+</script>
 </body>
 </html>
