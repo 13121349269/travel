@@ -601,6 +601,7 @@ function showMarkers() {
   finishMarkerBuild();
   clusterGroup.clearLayers();
   allMarkers.filter(m => {
+    if (searchQuery && !spotMatchesQuery(m.spotData, searchQuery)) return false;
     if (currentProv && spotProv(m.spotData) !== currentProv) return false;
     if (currentType !== 'all' && m.spotData.type !== currentType) return false;
     if (currentCity && spotCity(m.spotData) !== currentCity) return false;
@@ -628,15 +629,11 @@ function renderSpotList() { // LIST_CAP_APPLIED
   };
   let filtered;
   if (searchQuery) {
-    const q = searchQuery.toLowerCase();
-    const extras = searchPinyinExtras(searchQuery); // 拼音城市命中 → 追加中文名词元
-    const terms = [q].concat(extras.map(function(e){ return e.toLowerCase(); }));
-    const hay = (s) => ((s.name || '') + ' ' + (s.county || '') + ' ' + (s.addr || '') + ' ' + (s.prov || '') + ' ' + (s.tags || []).join(' ') + ' ' + (s.review || '')).toLowerCase();
-    filtered = spots.filter(s => terms.some(t => hay(s).includes(t)));
+    filtered = spots.filter(s => spotMatchesQuery(s, searchQuery));
     if (currentType !== 'all') filtered = filtered.filter(s => s.type === currentType);
     filtered = filtered.slice(0, 50);
     if (!filtered.length) { placeholder('<div style="font-size:26px;">🔍</div>未找到与「' + searchQuery + '」相关的点位<br>试试「平遥」「洱海」「夜市」等关键词'); return; }
-    const totalHits = spots.filter(s => terms.some(t => hay(s).includes(t))).length;
+    const totalHits = spots.filter(s => spotMatchesQuery(s, searchQuery)).length;
     const h = document.createElement('div');
     h.className = 'county-header';
     h.textContent = '🔍 「' + searchQuery + '」（' + filtered.length + '个结果' + (totalHits > 50 ? '，显示前50' : '') + '）';
@@ -726,6 +723,15 @@ function searchPinyinExtras(query) {
   return out;
 }
 
+// 搜索匹配统一入口：列表与地图共用，保证两侧结果一致
+function spotMatchesQuery(s, q) {
+  if (!q) return true;
+  const hay = ((s.name || '') + ' ' + (s.county || '') + ' ' + (s.addr || '') + ' ' + (s.prov || '') + ' ' + (s.tags || []).join(' ') + ' ' + (s.review || '')).toLowerCase();
+  const extras = searchPinyinExtras(q);
+  const terms = [q.toLowerCase()].concat(extras.map(function(e){ return e.toLowerCase(); }));
+  return terms.some(t => hay.includes(t));
+}
+
 const chipsEl = document.getElementById('searchChips');
 function renderChips() {
   chipsEl.innerHTML = '';
@@ -738,7 +744,7 @@ function renderChips() {
   };
   if (searchQuery) {
     addChip('✕ 清除「' + searchQuery + '」', function() {
-      searchBoxEl.value = ''; searchQuery = ''; renderSpotList(); renderChips();
+      searchBoxEl.value = ''; searchQuery = ''; renderSpotList(); renderChips(); showMarkers();
     }, 'chip-clear');
     return;
   }
@@ -749,10 +755,20 @@ function renderChips() {
   addChip('❄️ 雪景', function() { applySearch('雪'); });
   addChip('🌸 赏花', function() { applySearch('花'); });
 }
+let focusTimer = null;
+// 搜索后让地图给出可见反馈：结果适量则飞到结果范围，过多则保持不动（列表已展示）
+function focusSearchResults() {
+  if (!searchQuery) return;
+  const ms = allMarkers.filter(m => spotMatchesQuery(m.spotData, searchQuery));
+  if (ms.length >= 1 && ms.length <= 80) {
+    try { map.fitBounds(L.latLngBounds(ms.map(m => m.getLatLng())), { padding: [40, 40], maxZoom: 11 }); } catch (e) {}
+  }
+}
 function applySearch(word) {
   searchBoxEl.value = word;
   searchQuery = word;
   renderSpotList(); renderChips(); saveHist(word);
+  showMarkers(); focusSearchResults();
 }
 let histTimer = null;
 function saveHist(word) {
@@ -769,11 +785,12 @@ if (searchBoxEl) {
   searchBoxEl.addEventListener('input', function() {
     searchQuery = this.value.trim();
     if (searchQuery) map.closePopup();
-    renderSpotList(); renderChips(); saveHist(searchQuery);
+    renderSpotList(); renderChips(); saveHist(searchQuery); showMarkers();
+    clearTimeout(focusTimer); focusTimer = setTimeout(focusSearchResults, 600); // 停止输入后再飞地图
   });
   searchBoxEl.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && this.value) {
-      this.value = ''; searchQuery = ''; renderSpotList(); renderChips();
+      this.value = ''; searchQuery = ''; renderSpotList(); renderChips(); showMarkers();
       e.stopPropagation();
     }
   });
